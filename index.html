@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <section id="loginSection" style="max-width: 400px; margin: 80px auto; padding: 25px; background: white; border-radius: 10px;">
+    <h2>Inicio de sesión</h2>
+
+    <form id="loginForm">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" maxlength="20" required>
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" maxlength="30" required>
+
+        <button type="submit" id="loginButton">Iniciar sesión</button>
+
+        <p id="loginError" style="color: red;"></p>
+    </form>
+</section>
 
     <header>
         <h1>Gestión de Estudiantes</h1>
@@ -21,16 +36,16 @@
                 <input type="hidden" id="studentId">
 
                 <label for="nombre">Nombre completo</label>
-                <input type="text" id="nombre" placeholder="Nombre del estudiante" required>
+                <input type="text" id="nombre" placeholder="Nombre del estudiante" minlength="2" maxlength="60" required>
 
                 <label for="matricula">Matrícula</label>
-                <input type="text" id="matricula" placeholder="Ej. 2024-0000" required>
+                <input type="text" id="matricula" placeholder="Ej. 2024-0000" minlength="4" maxlength="12" required>
 
                 <label for="correo">Correo electrónico</label>
-                <input type="email" id="correo" placeholder="estudiante@email.com" required>
+                <input type="email" id="correo" placeholder="estudiante@email.com" maxlength="100" required>
 
                 <label for="carrera">Carrera</label>
-                <input type="text" id="carrera" placeholder="Nombre de la carrera" required>
+                <input type="text" id="carrera" placeholder="Nombre de la carrera" minlength="2" maxlength="60" required>
 
                 <button type="submit" id="submitButton">Guardar estudiante</button>
             </form>

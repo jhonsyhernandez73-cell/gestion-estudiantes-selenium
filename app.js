@@ -201,3 +201,28 @@ exportButton.addEventListener("click", function() {
 
     URL.revokeObjectURL(url);
 });
+// Inicio de sesion
+const loginSection = document.getElementById("loginSection");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+const mainContent = document.querySelector("main");
+const headerContent = document.querySelector("header");
+
+mainContent.style.display = "none";
+headerContent.style.display = "none";
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "Admin123") {
+        loginSection.style.display = "none";
+        mainContent.style.display = "";
+        headerContent.style.display = "";
+        loginError.textContent = "";
+    } else {
+        loginError.textContent = "Usuario o contraseña incorrectos.";
+    }
+});
